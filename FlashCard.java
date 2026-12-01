@@ -5,7 +5,7 @@ public class FlashCard
 {
     public static void main(String[] args) throws IOException 
     {
-        // Create your map, you can assume it will always be <String, String>
+        HashMap<String, String> map = new HashMap<String, String>();
 
         
         // Set up file reading   
@@ -17,8 +17,9 @@ public class FlashCard
         
         // get information about the first key and value, 
         //which are the meanings of each <key, value> pair
-        String keyInfo = "replace this with the appropriate method call";
-        String valueInfo = "replace this with the appropriate method call";
+        String keyInfo = info.next();
+        
+        String valueInfo = info.next();
         info.nextLine();
 
         
@@ -26,19 +27,25 @@ public class FlashCard
         String value;
 
         boolean done = false;
-        //replace false with the appropriate method call
-        while (!done)   // Reads the key/value pairs from the file and puts them into the map   
-        {
-            key = "replace this with the appropriate method call";  
-            value = "replace this with the appropriate method call";
-            info.nextLine();
-            
-            //Add the <key, value> pair to the map
-            
+        while (!done) {
+            done = !info.hasNext();
+            if (!done) {
+                key = info.next();
+                value = info.next();
+                map.put(key, value);
+            }
         }
 
         Scanner scan = new Scanner(System.in);
-        // Interact with user, getting keys and displaying value
+        String input = scan.nextLine();
+        if(map.containsKey(input)){
+            System.out.println(map.get(input));
+        } else{
+            System.out.println("No information available.");
+            System.out.println("Please add information for that term: ");
+            String val = scan.next();
+           map.put(input, val);
+        }
         
     }
 } 
